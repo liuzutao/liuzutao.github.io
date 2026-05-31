@@ -1,0 +1,11 @@
+title: Liu Zutao's Homepage
+email: 14884675+liuzutao@users.noreply.github.com
+description: >-
+  This is my personal homepage built with Jekyll and GitHub Pages.
+baseurl: ""
+url: "https://liuzutao.github.io"
+github_username: liuzutao
+
+theme: minima
+plugins:
+  - jekyll-feed
