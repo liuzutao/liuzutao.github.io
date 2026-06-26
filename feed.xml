@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://liuzutao.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://liuzutao.github.io/" rel="alternate" type="text/html" hreflang="zh-CN" /><updated>2026-06-26T12:11:51+08:00</updated><id>https://liuzutao.github.io/feed.xml</id><title type="html">刘祖涛的个人主页</title><subtitle>2023级智能科学与技术学生 · Jekyll GitHub Pages 实验作品</subtitle><author><name>刘祖涛</name><email>14884675+liuzutao@users.noreply.github.com</email></author><entry><title type="html">使用 Jekyll 和 GitHub Pages 搭建个人博客全指南</title><link href="https://liuzutao.github.io/web/tutorial/2026/06/26/jekyll-github-pages-guide.html" rel="alternate" type="text/html" title="使用 Jekyll 和 GitHub Pages 搭建个人博客全指南" /><published>2026-06-26T12:00:00+08:00</published><updated>2026-06-26T12:00:00+08:00</updated><id>https://liuzutao.github.io/web/tutorial/2026/06/26/jekyll-github-pages-guide</id><content type="html" xml:base="https://liuzutao.github.io/web/tutorial/2026/06/26/jekyll-github-pages-guide.html"><![CDATA[<h2 id="前言">前言</h2>
+
+<p>Jekyll 是一个静态网站生成器，可以让你用 Markdown 编写内容，自动生成静态 HTML 页面。配合 GitHub Pages，你可以免费托管个人博客，无需服务器。</p>
+
+<h2 id="环境搭建">环境搭建</h2>
+
+<h3 id="安装-ruby-和-jekyll">安装 Ruby 和 Jekyll</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 安装 Jekyll 和 Bundler</span>
+gem <span class="nb">install </span>jekyll bundler
+
+<span class="c"># 创建新站点</span>
+jekyll new my-blog
+<span class="nb">cd </span>my-blog
+bundle <span class="nb">exec </span>jekyll serve
+</code></pre></div></div>
+
+<h3 id="使用-docker-本地预览">使用 Docker 本地预览</h3>
+
+<p>如果不想在本机安装 Ruby，可以用 Docker：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker run <span class="nt">--rm</span> <span class="nt">-v</span> <span class="s2">"</span><span class="nv">$PWD</span><span class="s2">:/srv/jekyll"</span> <span class="nt">-p</span> 4000:4000 jekyll/jekyll:4.2 jekyll serve
+</code></pre></div></div>
+
+<h2 id="目录结构">目录结构</h2>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>├── _config.yml       # 站点配置
+├── _layouts/         # 布局模板
+├── _includes/        # 可复用组件
+├── _posts/           # 博客文章
+├── assets/           # CSS、图片等静态资源
+├── index.html        # 首页
+└── Gemfile           # Ruby 依赖
+</code></pre></div></div>
+
+<h2 id="核心概念">核心概念</h2>
+
+<h3 id="front-matter">Front Matter</h3>
+
+<p>每篇 Markdown 文件顶部的 YAML 配置块：</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nn">---</span>
+<span class="na">layout</span><span class="pi">:</span> <span class="s">default</span>
+<span class="na">title</span><span class="pi">:</span> <span class="s">文章标题</span>
+<span class="na">date</span><span class="pi">:</span> <span class="s">2026-06-26</span>
+<span class="nn">---</span>
+</code></pre></div></div>
+
+<h3 id="liquid-模板语法">Liquid 模板语法</h3>
+
+<p>Jekyll 使用 Liquid 模板引擎：</p>
+
+<div class="language-liquid highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">{%</span><span class="w"> </span><span class="nt">for</span><span class="w"> </span><span class="nv">post</span><span class="w"> </span><span class="nt">in</span><span class="w"> </span><span class="nv">site</span><span class="p">.</span><span class="nv">posts</span><span class="w"> </span><span class="cp">%}</span>
+  &lt;a href="<span class="cp">{{</span><span class="w"> </span><span class="nv">post</span><span class="p">.</span><span class="nv">url</span><span class="w"> </span><span class="cp">}}</span>"&gt;<span class="cp">{{</span><span class="w"> </span><span class="nv">post</span><span class="p">.</span><span class="nv">title</span><span class="w"> </span><span class="cp">}}</span>&lt;/a&gt;
+<span class="cp">{%</span><span class="w"> </span><span class="nt">endfor</span><span class="w"> </span><span class="cp">%}</span>
+</code></pre></div></div>
+
+<h2 id="github-pages-自动部署">GitHub Pages 自动部署</h2>
+
+<p>创建 <code class="language-plaintext highlighter-rouge">.github/workflows/deploy.yml</code>：</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">name</span><span class="pi">:</span> <span class="s">Deploy Jekyll site</span>
+<span class="na">on</span><span class="pi">:</span>
+  <span class="na">push</span><span class="pi">:</span>
+    <span class="na">branches</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">main</span><span class="pi">]</span>
+<span class="na">jobs</span><span class="pi">:</span>
+  <span class="na">build</span><span class="pi">:</span>
+    <span class="na">runs-on</span><span class="pi">:</span> <span class="s">ubuntu-latest</span>
+    <span class="na">steps</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="na">uses</span><span class="pi">:</span> <span class="s">actions/checkout@v4</span>
+      <span class="pi">-</span> <span class="na">uses</span><span class="pi">:</span> <span class="s">ruby/setup-ruby@v1</span>
+        <span class="na">with</span><span class="pi">:</span>
+          <span class="na">ruby-version</span><span class="pi">:</span> <span class="s1">'</span><span class="s">3.3'</span>
+      <span class="pi">-</span> <span class="na">run</span><span class="pi">:</span> <span class="s">bundle install</span>
+      <span class="pi">-</span> <span class="na">run</span><span class="pi">:</span> <span class="s">bundle exec jekyll build</span>
+      <span class="pi">-</span> <span class="na">uses</span><span class="pi">:</span> <span class="s">peaceiris/actions-gh-pages@v4</span>
+        <span class="na">with</span><span class="pi">:</span>
+          <span class="na">github_token</span><span class="pi">:</span> <span class="s">$</span>
+          <span class="na">publish_dir</span><span class="pi">:</span> <span class="s">./_site</span>
+</code></pre></div></div>
+
+<h2 id="总结">总结</h2>
+
+<p>Jekyll + GitHub Pages 是搭建个人博客的理想组合：</p>
+<ul>
+  <li>免费托管，无需维护服务器</li>
+  <li>Markdown 编写，专注内容</li>
+  <li>Git 版本控制，修改可追溯</li>
+  <li>自动化部署，推送即发布</li>
+</ul>]]></content><author><name>刘祖涛</name><email>14884675+liuzutao@users.noreply.github.com</email></author><category term="web" /><category term="tutorial" /><summary type="html"><![CDATA[前言]]></summary></entry><entry><title type="html">Hello World - My First Blog Post</title><link href="https://liuzutao.github.io/blog/2026/05/31/hello-world.html" rel="alternate" type="text/html" title="Hello World - My First Blog Post" /><published>2026-05-31T00:00:00+08:00</published><updated>2026-05-31T00:00:00+08:00</updated><id>https://liuzutao.github.io/blog/2026/05/31/hello-world</id><content type="html" xml:base="https://liuzutao.github.io/blog/2026/05/31/hello-world.html"><![CDATA[<h1 id="hello-world">Hello World!</h1>
+
+<p>This is my first blog post on my new Jekyll site.</p>
+
+<p>I set up this site following the Jekyll Step by Step tutorial and now it’s live on GitHub Pages.</p>
+
+<p>Stay tuned for more posts!</p>]]></content><author><name>刘祖涛</name><email>14884675+liuzutao@users.noreply.github.com</email></author><category term="blog" /><summary type="html"><![CDATA[Hello World!]]></summary></entry></feed>
