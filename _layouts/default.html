@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+  <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  {% feed_meta %}
+  {% seo %}
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="{{ '/' | relative_url }}" class="nav-brand">{{ site.author.name }}</a>
+      <div class="nav-links">
+        <a href="{{ '/' | relative_url }}">首页</a>
+        <a href="{{ '/about/' | relative_url }}">关于我</a>
+        <a href="{{ '/experiment/' | relative_url }}">实验</a>
+        <a href="{{ '/blog/' | relative_url }}">博客</a>
+        <a href="{{ '/skills/' | relative_url }}">技能</a>
+        <a href="{{ '/achievements/' | relative_url }}">成果</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    {{ content }}
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; {{ site.time | date: '%Y' }} {{ site.author.name }}. Powered by <a href="https://jekyllrb.com/">Jekyll</a> &amp; <a href="https://pages.github.com/">GitHub Pages</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

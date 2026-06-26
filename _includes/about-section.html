@@ -1,0 +1,21 @@
+<section class="section" id="about">
+  <div class="container">
+    <h2 class="section-title">关于我</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>我是 <strong>{{ site.author.name }}</strong>，云南大学信息学院 <strong>2023级智能科学与技术</strong>专业学生。</p>
+        <p>热爱编程与技术探索，目前正在学习机器学习、Web开发和容器技术。希望通过不断学习和实践，成为一名优秀的软件工程师。</p>
+        <p>本网站是创新实验课程中使用 Jekyll 和 GitHub Pages 搭建的个人主页，用于记录学习历程、分享技术博客和展示项目成果。</p>
+      </div>
+      <div class="about-info">
+        <ul>
+          <li><span class="label">姓名</span>{{ site.author.name }}</li>
+          <li><span class="label">学校</span>云南大学</li>
+          <li><span class="label">专业</span>智能科学与技术</li>
+          <li><span class="label">年级</span>2023级</li>
+          <li><span class="label">GitHub</span><a href="https://github.com/{{ site.github_username }}">{{ site.github_username }}</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

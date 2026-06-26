@@ -1,11 +1,39 @@
-title: Liu Zutao's Homepage
-email: 14884675+liuzutao@users.noreply.github.com
+title: 刘祖涛的个人主页
+author:
+  name: 刘祖涛
+  email: 14884675+liuzutao@users.noreply.github.com
 description: >-
-  This is my personal homepage built with Jekyll and GitHub Pages.
+  2023级智能科学与技术学生 · Jekyll GitHub Pages 实验作品
 baseurl: ""
 url: "https://liuzutao.github.io"
 github_username: liuzutao
 
-theme: minima
+lang: zh-CN
+timezone: Asia/Shanghai
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
 plugins:
   - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: post
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+exclude:
+  - scripts/
+  - docker-compose.yml
+  - README.md
+  - Gemfile.lock
+  - vendor/
